@@ -1,0 +1,344 @@
+:root {
+  --accent: #d0a462;
+  --dark: #111;
+  --light: #fdfdfd;
+  --gray: #666;
+  --max-width: 1200px;
+  --gap: 1.2rem;
+  --font: 'Inter', sans-serif;
+  --radius: 12px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, .37);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h1, h2, h3 {
+  letter-spacing: .05em;
+  font-weight: 600;
+}
+
+/* ---------- HEADER + NAV ---------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(253, 253, 253, .85);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  border-bottom: 1px solid #eaeaea;
+}
+.nav-wrapper {
+  max-width: var(--max-width);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--gap);
+}
+.logo {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-menu a {
+  position: relative;
+  padding: .2rem 0;
+}
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width .3s;
+}
+.nav-menu a:hover::after {
+  width: 100%;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 26px;
+  height: 22px;
+  cursor: pointer;
+  gap: 4px;
+}
+.hamburger span {
+  width: 100%;
+  height: 3px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: .3s;
+}
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    max-width: 280px;
+    background: var(--light);
+    flex-direction: column;
+    gap: 2rem;
+    padding: 4rem 2rem;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, .08);
+    transition: right .35s;
+  }
+  .nav-menu.open {
+    right: 0;
+  }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  background: url("https://source.unsplash.com/random/1920x1080?runway,fashion&sig=hero") center/cover no-repeat;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+}
+.caption {
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1.2s ease-out;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 1rem;
+}
+.hero p {
+  margin: 1rem 0 2rem;
+  font-size: 1.1rem;
+  opacity: .9;
+}
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: .9rem 2.2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background .3s, transform .3s;
+}
+.btn:hover {
+  background: #b78c50;
+  transform: translateY(-2px);
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  padding: 4rem 1rem;
+}
+.container {
+  max-width: var(--max-width);
+  margin: auto;
+}
+.py-section {
+  padding: 6rem 1rem;
+}
+.bg-light {
+  background: #f7f7f7;
+}
+.sec-title {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  font-size: 2rem;
+  position: relative;
+}
+.sec-title::after {
+  content: '';
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+}
+
+/* ---------- GRID / CARDS ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--gap);
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .3s, box-shadow .3s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .15);
+}
+.card img {
+  height: 380px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+.card:hover img {
+  transform: scale(1.05);
+}
+.card .info {
+  padding: 1.5rem 1.2rem;
+}
+.card .price {
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: .4rem;
+}
+
+/* ---------- ABOUT ---------- */
+.about-flex {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.about-text,
+.about-img {
+  flex: 1 1 320px;
+}
+.about-img img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 600px) {
+  .about-flex {
+    flex-direction: column;
+  }
+}
+
+/* ---------- CONTACT ---------- */
+form input,
+form textarea {
+  width: 100%;
+  padding: .8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  transition: border .3s;
+}
+form input:focus,
+form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+form button {
+  width: 100%;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--dark);
+  color: #eee;
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+  font-size: .9rem;
+}
+.socials {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.socials a {
+  font-size: 1.4rem;
+  transition: color .3s;
+}
+.socials a:hover {
+  color: var(--accent);
+}
+
+/* ---------- STICKY BUTTON ---------- */
+.sticky-use {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  background: var(--accent);
+  color: #fff;
+  padding: .7rem 1.6rem;
+  border-radius: 30px;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(208, 164, 98, .4);
+  transition: background .3s, transform .3s;
+}
+.sticky-use:hover {
+  background: #b78c50;
+  transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+  .sticky-use {
+    top: auto;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 180px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Label | Fashion Atelier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ---------- HEADER ---------- -->
+<header>
+  <div class="nav-wrapper">
+    <div class="logo">Your Label</div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- ---------- HERO ---------- -->
+<section id="home" class="hero">
+  <div class="caption">
+    <h1>Sculpted Elegance</h1>
+    <p>Spring / Summer 2025 – Discover the new ready-to-wear line</p>
+    <a href="#collection" class="btn">Explore Collection</a>
+  </div>
+</section>
+
+<!-- ---------- COLLECTION ---------- -->
+<section id="collection" class="py-section">
+  <div class="container">
+    <h2 class="sec-title">Latest Collection</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://source.unsplash.com/random/800x1200?fashion,dress&sig=1" alt="Look 1">
+        <div class="info">
+          <h3>Silk Drape Dress</h3>
+          <p class="price">€ 680</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/random/800x1200?blazer,fashion&sig=2" alt="Look 2">
+        <div class="info">
+          <h3>Structured Blazer</h3>
+          <p class="price">€ 720</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/random/800x1200?trousers,fashion&sig=3" alt="Look 3">
+        <div class="info">
+          <h3>Wide-leg Trousers</h3>
+          <p class="price">€ 380</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/random/800x1200?bomber,jacket&sig=4" alt="Look 4">
+        <div class="info">
+          <h3>Cropped Bomber</h3>
+          <p class="price">€ 560</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- ABOUT ---------- -->
+<section id="about" class="py-section bg-light">
+  <div class="container about-flex">
+    <div class="about-text">
+      <h2 class="sec-title">Our Atelier</h2>
+      <p>Founded in Antwerp, Your Label merges architectural silhouettes with responsible sourcing. Every garment is cut to order in our micro-studio to eliminate waste and celebrate individuality.</p>
+      <p>We work exclusively with European dead-stock fabrics and organic linens, ensuring luxury that feels good—ethically and aesthetically.</p>
+    </div>
+    <div class="about-img">
+      <img src="https://source.unsplash.com/random/800x600?fashion,studio&sig=about" alt="Atelier">
+    </div>
+  </div>
+</section>
+
+<!-- ---------- CONTACT ---------- -->
+<section id="contact" class="py-section">
+  <div class="container" style="max-width:600px;text-align:center">
+    <h2 class="sec-title">Get In Touch</h2>
+    <p>Stockist enquiries, custom orders, or just want to say hello? Drop us a line.</p>
+    <form action="https://formspree.io/f/your-form-id" method="POST">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="_replyto" placeholder="Email" required>
+      <textarea name="message" placeholder="Message" required rows="5"></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ---------- FOOTER ---------- -->
+<footer>
+  <div class="socials">
+    <a href="#">📷</a>
+    <a href="#">🐦</a>
+    <a href="#">📘</a>
+  </div>
+  <p>© <span id="yr"></span> Your Label. All rights reserved.<br>Made with ☕ in Antwerp</p>
+</footer>
+
+<!-- ---------- STICKY TEMPLATE BUTTON ---------- -->
+<a href="https://saas-starter-lovat.vercel.app/checkout2" class="sticky-use">Use This Template</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const hamburger = document.getElementById('hamburger');
+  const navMenu   = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('open');
+  });
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
